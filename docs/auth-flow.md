@@ -5,7 +5,7 @@
 Рекомендуемый flow для основного приложения:
 
 1. Пользователь открывает `frontend`.
-2. Frontend инициирует OIDC login через `Keycloak`.
+2. Frontend инициирует OIDC login через `Keycloak` на `sso.localhost`.
 3. После логина frontend получает access token.
 4. Frontend вызывает `backend` с `Authorization: Bearer ...`.
 5. Backend валидирует токен и принимает решение по правам доступа.
@@ -54,7 +54,7 @@ docker compose up --build
 
 Открой:
 
-- `http://localhost/keycloak`
+- `http://sso.localhost`
 
 Создай:
 
@@ -63,8 +63,8 @@ docker compose up --build
 
 Для клиента укажи:
 
-- redirect URI: `http://localhost/oauth2/callback`
-- web origin: `http://localhost`
+- redirect URI: `http://auth.localhost/oauth2/callback`
+- web origin: `http://auth.localhost`
 
 После этого забери `client secret` и положи его в `.env` как:
 
@@ -94,7 +94,7 @@ OAUTH2_PROXY_COOKIE_SECRET=...
 docker compose --profile auth up -d oauth2-proxy
 ```
 
-После этого `OAuth2 Proxy` станет доступен через `http://localhost/oauth2`.
+После этого `OAuth2 Proxy` станет доступен через `http://auth.localhost`.
 
 ## Как повесить auth на роут
 

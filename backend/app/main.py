@@ -5,17 +5,17 @@ from fastapi import FastAPI, Header
 
 app = FastAPI(
     title="traefik-keycloak backend",
-    docs_url="/api/docs",
-    openapi_url="/api/openapi.json",
+    docs_url="/docs",
+    openapi_url="/openapi.json",
 )
 
 
-@app.get("/api/health")
+@app.get("/health")
 def healthcheck() -> dict[str, str]:
     return {"status": "ok"}
 
 
-@app.get("/api/config")
+@app.get("/config")
 def config() -> dict[str, str]:
     return {
         "app_name": getenv("APP_NAME", "traefik-keycloak"),
@@ -25,7 +25,7 @@ def config() -> dict[str, str]:
     }
 
 
-@app.get("/api/me")
+@app.get("/me")
 def me(
     authorization: str | None = Header(default=None),
     x_auth_request_user: str | None = Header(default=None),

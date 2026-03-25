@@ -19,20 +19,20 @@ app.innerHTML = `
 
     <section class="grid">
       <article class="card">
-        <h2>Public entrypoints</h2>
+        <h2>Entry points</h2>
         <ul>
-          <li><a href="/">Frontend</a></li>
-          <li><a href="/api/health">Backend health</a></li>
-          <li><a href="/api/docs">Backend docs</a></li>
-          <li><a href="/keycloak">Keycloak</a></li>
+          <li><a href="http://app.localhost/">App</a></li>
+          <li><a href="http://api.localhost/health">API health</a></li>
+          <li><a href="http://api.localhost/docs">API docs</a></li>
+          <li><a href="http://sso.localhost/admin/">Keycloak admin</a></li>
         </ul>
       </article>
 
       <article class="card">
-        <h2>Auth profile</h2>
+        <h2>Host-based routing</h2>
         <p>
-          After the Keycloak realm and client are created, start the optional auth profile
-          and bind selected routers to the <code>secure-chain@file</code> middleware.
+          Each public surface now has its own hostname. This avoids path-prefix edge cases
+          in Keycloak and makes Traefik rules easier to reason about.
         </p>
       </article>
 
@@ -40,7 +40,7 @@ app.innerHTML = `
         <h2>Current direction</h2>
         <p>
           Traefik remains the single external entrypoint. Backend authorization still stays
-          in the API, while coarse request gating can live at the gateway layer.
+          in the API, while SSO and coarse request gating stay on dedicated auth hosts.
         </p>
       </article>
     </section>

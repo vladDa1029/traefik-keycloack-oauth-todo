@@ -70,7 +70,6 @@ services:
       KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD}
       KC_PROXY_HEADERS: xforwarded
       KC_HOSTNAME: ${KEYCLOAK_PUBLIC_URL}
-      KC_HTTP_RELATIVE_PATH: ${KEYCLOAK_CONTEXT_PATH}
       KC_HEALTH_ENABLED: "true"
       KC_METRICS_ENABLED: "true"
     depends_on:
@@ -82,7 +81,7 @@ services:
     labels:
       traefik.enable: "true"
       traefik.docker.network: ${COMPOSE_PROJECT_NAME}_edge
-      traefik.http.routers.keycloak.rule: Host(`localhost`) && PathPrefix(`/keycloak`)
+      traefik.http.routers.keycloak.rule: Host(`${KEYCLOAK_HOST}`)
       traefik.http.routers.keycloak.entrypoints: web
       traefik.http.routers.keycloak.priority: "100"
       traefik.http.services.keycloak.loadbalancer.server.port: "8080"
@@ -112,19 +111,19 @@ services:
       OAUTH2_PROXY_SET_XAUTHREQUEST: "true"
       OAUTH2_PROXY_SKIP_PROVIDER_BUTTON: "true"
       OAUTH2_PROXY_SKIP_OIDC_DISCOVERY: "true"
-      OAUTH2_PROXY_OIDC_ISSUER_URL: ${KEYCLOAK_PUBLIC_URL}${KEYCLOAK_CONTEXT_PATH}/realms/${KEYCLOAK_REALM}
-      OAUTH2_PROXY_LOGIN_URL: ${KEYCLOAK_PUBLIC_URL}${KEYCLOAK_CONTEXT_PATH}/realms/${KEYCLOAK_REALM}/protocol/openid-connect/auth
-      OAUTH2_PROXY_REDEEM_URL: http://keycloak:8080${KEYCLOAK_CONTEXT_PATH}/realms/${KEYCLOAK_REALM}/protocol/openid-connect/token
-      OAUTH2_PROXY_PROFILE_URL: http://keycloak:8080${KEYCLOAK_CONTEXT_PATH}/realms/${KEYCLOAK_REALM}/protocol/openid-connect/userinfo
-      OAUTH2_PROXY_VALIDATE_URL: http://keycloak:8080${KEYCLOAK_CONTEXT_PATH}/realms/${KEYCLOAK_REALM}/protocol/openid-connect/userinfo
-      OAUTH2_PROXY_OIDC_JWKS_URL: http://keycloak:8080${KEYCLOAK_CONTEXT_PATH}/realms/${KEYCLOAK_REALM}/protocol/openid-connect/certs
+      OAUTH2_PROXY_OIDC_ISSUER_URL: ${KEYCLOAK_PUBLIC_URL}/realms/${KEYCLOAK_REALM}
+      OAUTH2_PROXY_LOGIN_URL: ${KEYCLOAK_PUBLIC_URL}/realms/${KEYCLOAK_REALM}/protocol/openid-connect/auth
+      OAUTH2_PROXY_REDEEM_URL: http://keycloak:8080/realms/${KEYCLOAK_REALM}/protocol/openid-connect/token
+      OAUTH2_PROXY_PROFILE_URL: http://keycloak:8080/realms/${KEYCLOAK_REALM}/protocol/openid-connect/userinfo
+      OAUTH2_PROXY_VALIDATE_URL: http://keycloak:8080/realms/${KEYCLOAK_REALM}/protocol/openid-connect/userinfo
+      OAUTH2_PROXY_OIDC_JWKS_URL: http://keycloak:8080/realms/${KEYCLOAK_REALM}/protocol/openid-connect/certs
     networks:
       - edge
       - internal
     labels:
       traefik.enable: "true"
       traefik.docker.network: ${COMPOSE_PROJECT_NAME}_edge
-      traefik.http.routers.oauth2.rule: Host(`localhost`) && PathPrefix(`/oauth2`)
+      traefik.http.routers.oauth2.rule: Host(`${OAUTH2_PROXY_HOST}`)
       traefik.http.routers.oauth2.entrypoints: web
       traefik.http.routers.oauth2.priority: "110"
       traefik.http.services.oauth2.loadbalancer.server.port: "4180"
@@ -143,14 +142,14 @@ services:
       APP_ENV: docker
       DATABASE_URL: postgresql://${APP_DB_USER}:${APP_DB_PASSWORD}@postgres-app:5432/${APP_DB_NAME}
       KEYCLOAK_REALM: ${KEYCLOAK_REALM}
-      KEYCLOAK_ISSUER: ${KEYCLOAK_PUBLIC_URL}${KEYCLOAK_CONTEXT_PATH}/realms/${KEYCLOAK_REALM}
+      KEYCLOAK_ISSUER: ${KEYCLOAK_PUBLIC_URL}/realms/${KEYCLOAK_REALM}
     networks:
       - edge
       - internal
     labels:
       traefik.enable: "true"
       traefik.docker.network: ${COMPOSE_PROJECT_NAME}_edge
-      traefik.http.routers.backend.rule: Host(`localhost`) && PathPrefix(`/api`)
+      traefik.http.routers.backend.rule: Host(`${BACKEND_HOST}`)
       traefik.http.routers.backend.entrypoints: web
       traefik.http.routers.backend.priority: "90"
       traefik.http.routers.backend.middlewares: security-headers@file
@@ -169,7 +168,7 @@ services:
     labels:
       traefik.enable: "true"
       traefik.docker.network: ${COMPOSE_PROJECT_NAME}_edge
-      traefik.http.routers.frontend.rule: Host(`localhost`) && !PathPrefix(`/api`) && !PathPrefix(`/keycloak`) && !PathPrefix(`/oauth2`)
+      traefik.http.routers.frontend.rule: Host(`${FRONTEND_HOST}`)
       traefik.http.routers.frontend.entrypoints: web
       traefik.http.routers.frontend.priority: "1"
       traefik.http.routers.frontend.middlewares: security-headers@file

@@ -27,10 +27,10 @@ docker compose up --build
 
 После старта будут доступны:
 
-- `http://localhost/`
-- `http://localhost/api/health`
-- `http://localhost/api/docs`
-- `http://localhost/keycloak`
+- `http://app.localhost/`
+- `http://api.localhost/health`
+- `http://api.localhost/docs`
+- `http://sso.localhost/`
 - `http://127.0.0.1:8081`
 
 ## Что делает каждый сервис в compose

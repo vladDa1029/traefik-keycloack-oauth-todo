@@ -40,7 +40,7 @@
 
 В compose:
 
-- работает за `Traefik` на `http://localhost/keycloak`;
+- работает за `Traefik` на `http://sso.localhost`;
 - использует отдельный PostgreSQL instance `postgres-keycloak`;
 - настроен на работу за reverse proxy через `KC_PROXY_HEADERS=xforwarded`.
 
@@ -82,10 +82,10 @@
 ## Схема маршрутов
 
 ```text
-http://localhost/           -> frontend
-http://localhost/api        -> backend
-http://localhost/keycloak   -> keycloak
-http://localhost/oauth2     -> oauth2-proxy (опционально, profile auth)
+http://app.localhost/       -> frontend
+http://api.localhost/       -> backend
+http://sso.localhost/       -> keycloak
+http://auth.localhost/      -> oauth2-proxy (опционально, profile auth)
 http://127.0.0.1:8081       -> traefik dashboard
 ```
 

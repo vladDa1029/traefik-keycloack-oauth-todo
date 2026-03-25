@@ -238,21 +238,21 @@ flowchart LR
 
 ### Домены и роутинг
 
-Например:
+Для этого starter-kit лучше использовать отдельные hostnames:
 
-- `app.local` -> frontend
-- `api.app.local` -> backend
-- `auth.app.local` -> oauth2-proxy
-- `sso.app.local` -> keycloak
+- `app.localhost` -> frontend
+- `api.localhost` -> backend
+- `auth.localhost` -> oauth2-proxy
+- `sso.localhost` -> keycloak
 
-Или все на одном домене через path-based routing:
+Так проще поддерживать:
 
-- `/`
-- `/api`
-- `/oauth2`
-- `/keycloak`
+- меньше проблем с redirect URI;
+- меньше проблем с `Keycloak admin console`;
+- нет конфликта между frontend router и служебными путями `Keycloak`;
+- правила в `Traefik` проще и чище.
 
-Для локальной разработки path-based routing обычно проще.
+Для локальной разработки `*.localhost` обычно резолвится автоматически без правки hosts-файла.
 
 ### Модель доступа
 
